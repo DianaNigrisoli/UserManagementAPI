@@ -12,7 +12,7 @@ Content-Type: application/json
 ###
 POST {{UserManagementAPI_HostAddress}}/api/users
 Content-Type: application/json
-{"name": "Mario Rossi",
+{"name": "Marco Rossi",
   "email": "mario.rossi@example.com"
 }
 ###
