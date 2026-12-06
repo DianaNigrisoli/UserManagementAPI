@@ -9,20 +9,25 @@ Content-Type: application/json
 {"name": "John Doe",
   "email": "john.doe@example.com"
 }
-
 ###
 POST {{UserManagementAPI_HostAddress}}/api/users
 Content-Type: application/json
-{"name": "",
-  "email": "john.doe"
+{"name": "Mario Rossi",
+  "email": "mario.rossi@example.com"
+}
+###
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+{"name": "Laura Bianchi",
+  "email": "laura.bianchi@example.com"
 }
 
 ###
-PUT {{UserManagementAPI_HostAddress}}/api/users/4
+PUT {{UserManagementAPI_HostAddress}}/api/users/57c7fed7-b920-4710-9d2b-be80a145655b
 Content-Type: application/json
 {"name": "Jane Doe",
   "email": "jane.doe@example.com"
 }
 
 ###
-DELETE {{UserManagementAPI_HostAddress}}/api/users/4
+DELETE {{UserManagementAPI_HostAddress}}/api/users/5

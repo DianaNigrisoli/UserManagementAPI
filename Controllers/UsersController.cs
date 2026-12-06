@@ -1,47 +1,56 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using UserManagementAPI.Data;
 using UserManagementAPI.Models;
 
 namespace UserManagementAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class UsersController : ControllerBase
+public sealed class UsersController(AppDbContext db) : ControllerBase
 {
-    private static readonly List<User> Users =
-    [
-        new User
-        {
-            Id = 1,
-            Name = "Mario Rossi",
-            Email = "mario.rossi@example.com"
-        },
-        new User
-        {
-            Id = 2,
-            Name = "Laura Bianchi",
-            Email = "laura.bianchi@example.com"
-        },
-        new User
-        {
-            Id = 3,
-            Name = "Giuseppe Verdi",
-            Email = "giuseppe.verdi@example.com"
-        }
-    ];
+    //private static readonly List<User> Users =
+    //[
+    //    new User
+    //    {
+    //        Id = 1,
+    //        Name = "Mario Rossi",
+    //        Email = "mario.rossi@example.com"
+    //    },
+    //    new User
+    //    {
+    //        Id = 2,
+    //        Name = "Laura Bianchi",
+    //        Email = "laura.bianchi@example.com"
+    //    },
+    //    new User
+    //    {
+    //        Id = 3,
+    //        Name = "Giuseppe Verdi",
+    //        Email = "giuseppe.verdi@example.com"
+    //    }
+    //];
 
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public ActionResult<IReadOnlyList<User>> GetUsers()
+    public async Task<ActionResult<IReadOnlyList<User>>> GetUsers()
     {
-        return Ok(Users);
+        var users = await db.Users
+            .AsNoTracking()
+            .ToListAsync();
+
+        return Ok(users);
     }
 
-    [HttpGet("{id:int}")]
+    [HttpGet("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<User> GetUserById(int id)
+    
+    public async Task<ActionResult<User>> GetUserById(Guid id)
     {
-        var user = Users.FirstOrDefault(user => user.Id == id);
+        var user = await db.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == id);
 
         if (user is null)
         {
@@ -57,36 +66,48 @@ public sealed class UsersController : ControllerBase
 
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
-    public ActionResult<User> CreateUser(User user)
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<User>> CreateUser(CreateUserRequest request)
     {
-        var newId = Users.Count == 0
-            ? 1
-            : Users.Max(existingUser => existingUser.Id) + 1;
+        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+
+        var emailExists = await db.Users.AnyAsync(user =>
+            user.Email == normalizedEmail);
+
+        if (emailExists)
+        {
+            return Conflict(new
+            {
+                message = $"A user with the email '{normalizedEmail}' already exists."
+            });
+        }
 
         var createdUser = new User
         {
-            Id = newId,
-            Name = user.Name,
-            Email = user.Email
+            Id = Guid.NewGuid(),
+            Name = request.Name.Trim(),
+            Email = normalizedEmail
         };
 
-        Users.Add(createdUser);
+        db.Users.Add(createdUser);
+        await db.SaveChangesAsync();
 
         return CreatedAtAction(
-            nameof(GetUserById), // to create the endpoint URL for the newly created user
+            nameof(GetUserById),
             new { id = createdUser.Id },
             createdUser);
     }
 
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<User> UpdateUser(int id, User user)
+    public async Task<ActionResult<User>> UpdateUser(Guid id, User user)
     {
-        var userIndex = Users.FindIndex(u => u.Id == id);
+        var existingUser = await db.Users.FindAsync(id);
 
-        if (userIndex == -1)
+        if (existingUser is null)
         {
             return NotFound(new
             {
@@ -94,26 +115,37 @@ public sealed class UsersController : ControllerBase
             });
         }
 
-        var updatedUser = new User
-        {
-            Id = id,
-            Name = user.Name,
-            Email = user.Email
-        };
-        
-        Users[userIndex] = updatedUser;
+        var normalizedEmail = user.Email.Trim().ToLowerInvariant();
 
-        return Ok(updatedUser);
+        var emailExists = await db.Users.AnyAsync(existingUser =>
+            existingUser.Id != id &&
+            existingUser.Email == normalizedEmail);
+
+        if (emailExists)
+        {
+            return Conflict(new
+            {
+                message = $"The email '{normalizedEmail}' is already registered."
+            });
+        }
+
+        existingUser.Name = user.Name.Trim();
+        existingUser.Email = normalizedEmail;
+
+        await db.SaveChangesAsync();
+
+        return Ok(existingUser);
+
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<User> DeleteUser(int id)
+    public async Task<IActionResult> DeleteUser(Guid id)
     {
-        var userIndex = Users.FindIndex(user => user.Id == id);
+        var user = await db.Users.FindAsync(id);
 
-        if (userIndex == -1)
+        if (user is null)
         {
             return NotFound(new
             {
@@ -121,7 +153,9 @@ public sealed class UsersController : ControllerBase
             });
         }
 
-        Users.RemoveAt(userIndex);
+        db.Users.Remove(user);
+        await db.SaveChangesAsync();
+
         return NoContent();
     }
 }

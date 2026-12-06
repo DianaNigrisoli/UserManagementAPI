@@ -7,3 +7,5 @@ It also helped me write a good .http file to test the APIs.
 
 ## Activity 2: Debugging API Code with Copilot
 Copilot suggested using model validation attributes to ensure data integrity and provided examples of error handling for invalid requests. 
+CreateUserRequest class created with validation attributes to ensure that the name and email fields are required and that the email field is in a valid email format.
+Duplicate Emails
