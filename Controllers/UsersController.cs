@@ -158,4 +158,5 @@ public sealed class UsersController(AppDbContext db) : ControllerBase
 
         return NoContent();
     }
+
 }

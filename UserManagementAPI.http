@@ -11,11 +11,12 @@ Content-Type: application/json
 }
 ###
 
-PUT {{UserManagementAPI_HostAddress}}/api/users/5af1adab-904b-40be-85f6-2df3eeed89ae
+PUT {{UserManagementAPI_HostAddress}}/api/users/3f609488-9dcc-443f-8536-ddfff794969d
 Content-Type: application/json
 {"name": "Jane Doe",
   "email": "jane.doe@example.com"
 }
 
 ###
-DELETE {{UserManagementAPI_HostAddress}}/api/users/5af1adab-904b-40be-85f6-2df3eeed89ae
+DELETE {{UserManagementAPI_HostAddress}}/api/users/3f609488-9dcc-443f-8536-ddfff794969d
+
