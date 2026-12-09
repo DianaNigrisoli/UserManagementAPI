@@ -100,6 +100,40 @@ dotnet dev-certs https --trust
 
 Stop the application with `Ctrl+C` in the terminal.
 
+## Authentication and authorization
+
+The `/api/users` endpoints require a valid JWT bearer token. The `POST /api/auth/token` endpoint is available without a token and issues a token when the submitted username and password match the demo credentials configured for the application. Tokens expire after 30 minutes.
+
+Configure the demo credentials with .NET User Secrets from the project directory (the directory containing `UserManagementAPI.csproj`):
+
+```powershell
+dotnet user-secrets set "DemoAuth:Username" "demo"
+dotnet user-secrets set "DemoAuth:Password" "your-demo-password"
+dotnet user-secrets set "Jwt:Key" "your-new-random-signing-key-at-least-32-characters-long"
+```
+
+Replace the example password and signing key with values of your choice. Use a new, random signing key of at least 32 characters, and use the same demo username and password in the login request. User Secrets are loaded for the Development environment; the provided launch profiles set this environment. Do not put credentials or signing keys in `appsettings.json` or commit them to source control. The API requires `Jwt:Key` at startup and will fail to start if it is missing.
+
+Request a token by sending:
+
+```http
+POST https://localhost:7243/api/auth/token
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "your-demo-password"
+}
+```
+
+The response contains an `accessToken`. Include it in requests to `/api/users` using the bearer authorization header:
+
+```http
+Authorization: Bearer <accessToken>
+```
+
+Requests to protected user endpoints without a valid token return `401 Unauthorized`. The JWT issuer and audience are configured under `Jwt` in `appsettings.json`; the signing key is provided through User Secrets for local development.
+
 ## API endpoints
 
 | Method | Endpoint | Description |
@@ -133,7 +167,7 @@ The server generates the user's GUID. The client should not send an `id` when cr
 
 ## Using the `.http` file
 
-The `UserManagementAPI.http` file contains sample requests for Visual Studio. Start the API first, then execute the requests from that file.
+The `UserManagementAPI.http` file contains sample requests for Visual Studio. The `UserManagementAPI.ManualTests.http` file contains a manual test sequence for authentication, validation, and CRUD operations. Configure the demo credentials, start the API, and follow the instructions in the manual test file; after requesting a token, paste it into its `@token` variable.
 
 The configured base address is:
 

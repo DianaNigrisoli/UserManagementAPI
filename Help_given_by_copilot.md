@@ -12,3 +12,11 @@ Copilot helped improve the API’s validation, error handling, and data persiste
 - **Duplicate email handling:** Copilot helped implement checks for duplicate email addresses and return **409 Conflict** when an email address is already in use.
 - **Exception handling:** Copilot explained how unhandled exceptions can affect the API and recommended handling database failures using `try-catch` blocks or centralized exception handling. It also clarified when to return responses such as **404 Not Found** for users who do not exist.
 - **Persistent storage:** Copilot suggested replacing in-memory storage with a database such as SQLite so that user data persists across application restarts. It also explained how databases support indexing, filtering, and pagination. SQLite provides a practical starting point, although applications with high concurrent write demands may require a different database.
+
+## Activity 3: Implementing and Managing Middleware with Copilot
+Copilot helped me create **logging middleware** to log the HTTP method, the request path, and the response status code. The logs are written to the console and saved to files via Serilog, with daily log files stored in the `logs` folder.
+
+It also helped me implement an **error-handling middleware** to intercept unhandled exceptions. The middleware logs the error details without exposing them to the client and returns a consistent JSON response with an HTTP 500 status code:
+{“error”: “Internal server error.”}.Copilot explained the importance of the order of the middleware, positioning the logging middleware so that it records the final response code, including 500 in the event of exceptions.
+
+Copilot assistance helped me generate the **authentication and authorization middleware** code, including an `AuthController` with a `POST /api/auth/token` endpoint that validates the configured demo credentials and returns a JWT. It also helped me configure JWT bearer authentication, protect the `/api/users` endpoints with `[Authorize]`, and allow anonymous access to the token-generation endpoint with `[AllowAnonymous]`; afterward, it helped me document how to configure the demo credentials and signing key with .NET User Secrets, request a token, and send it in the `Authorization: Bearer` header.

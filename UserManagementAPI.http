@@ -1,8 +1,8 @@
 @UserManagementAPI_HostAddress = https://localhost:7243
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlbW8iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVtbyIsImV4cCI6MTc5Njc0ODQ2OSwiaXNzIjoiVXNlck1hbmFnZW1lbnRBUEkiLCJhdWQiOiJVc2VyTWFuYWdlbWVudEFQSS5DbGllbnQifQ.ZVAePfKp8qPIzexHRDUrdl7-Tn_5vDZ43gFUWggUp6o
 ###
 GET {{UserManagementAPI_HostAddress}}/api/users
-
+Authorization: Bearer {{token}}
 ###
 POST {{UserManagementAPI_HostAddress}}/api/users
 Content-Type: application/json
@@ -20,3 +20,11 @@ Content-Type: application/json
 ###
 DELETE {{UserManagementAPI_HostAddress}}/api/users/3f609488-9dcc-443f-8536-ddfff794969d
 
+###
+POST {{UserManagementAPI_HostAddress}}/api/auth/token
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "UnaPasswordDiProva"
+}

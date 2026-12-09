@@ -2,9 +2,12 @@
 using Microsoft.EntityFrameworkCore;
 using UserManagementAPI.Data;
 using UserManagementAPI.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace UserManagementAPI.Controllers;
 
+
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public sealed class UsersController(AppDbContext db) : ControllerBase
