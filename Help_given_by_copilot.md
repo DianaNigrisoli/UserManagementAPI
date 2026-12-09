@@ -27,3 +27,4 @@ Copilot helped me implement middleware for logging, error handling, and authenti
 
 ## General Programming and Debugging 
 In general Copilot helped me understand how to implement and debug the API code, including model validation, error handling, and middleware. It provided guidance on best practices for building a secure and reliable API, as well as tips for testing and debugging the code. 
+Moreover it helped me writing the README.md file, explaining how to use the API endpoints, including authentication, pagination, and CRUD operations. It also provided guidance on how to use the `.http` file for testing the API endpoints in Visual Studio.

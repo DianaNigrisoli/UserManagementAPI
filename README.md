@@ -2,21 +2,38 @@
 
 A RESTful user management API built with ASP.NET Core and .NET 10. The application provides CRUD operations for users and stores data in a SQLite database through Entity Framework Core.
 
+## Index
+- [Technologies](#technologies)
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Restore the project](#restore-the-project)
+- [Create or update the database](#create-or-update-the-database)
+- [Run the API](#run-the-api)
+- [Authentication and authorization](#authentication-and-authorization)
+- [API endpoints](#api-endpoints)
+- [Using the `.http` file](#using-the-http-file)
+- [Project structure](#project-structure)
+
+
 ## Technologies
 
 - .NET 10
 - ASP.NET Core Web API
 - Entity Framework Core
 - SQLite
-- OpenAPI
 
 ## Features
 
 - Create, retrieve, update, and delete users
+- Paginated user listing with configurable page and page size
+- JWT bearer authentication and authorization for user endpoints
+- JWT access token generation with a 30-minute expiration
 - GUID-based user identifiers
 - User name and email validation
-- Duplicate email detection
-- SQLite persistence
+- Duplicate email detection, backed by a unique database index
+- SQLite persistence with Entity Framework Core migrations
+- Centralized exception handling with consistent JSON error responses
+- HTTP request logging to the console and rolling log files with Serilog
 - HTTPS development profile
 
 ## Prerequisites
@@ -182,7 +199,7 @@ The server generates the user's GUID. The client should not send an `id` when cr
 
 ## Using the `.http` file
 
-The `UserManagementAPI.http` file contains sample requests for Visual Studio. The `UserManagementAPI.ManualTests.http` file contains a manual test sequence for authentication, validation, and CRUD operations. Configure the demo credentials, start the API, and follow the instructions in the manual test file; after requesting a token, paste it into its `@token` variable.
+The `UserManagementAPI.ManualTests.http` file contains requests for authentication, validation, pagination, and CRUD operations. Configure the demo credentials, start the API, and follow the instructions in the file; after requesting a token, paste it into its `@token` variable.
 
 The configured base address is:
 
@@ -194,15 +211,32 @@ https://localhost:7243
 
 ```text
 UserManagementAPI/
-├── Controllers/
-│   └── UsersController.cs
-├── Data/
-│   └── AppDbContext.cs
-├── Migrations/
-├── Models/
-│   ├── CreateUserRequest.cs
-│   └── User.cs
-├── Program.cs
-├── UserManagementAPI.http
-└── users.db
+|-- Controllers/
+|   |-- AuthController.cs
+|   `-- UsersController.cs
+|-- Data/
+|   `-- AppDbContext.cs
+|-- Middleware/
+|   |-- ExceptionHandlingMiddleware.cs
+|   `-- RequestLoggingMiddleware.cs
+|-- Migrations/
+|-- Models/
+|   |-- CreateUserRequest.cs
+|   |-- LoginRequest.cs
+|   `-- User.cs
+|-- Properties/
+|   `-- launchSettings.json
+|-- .gitattributes
+|-- .gitignore
+|-- appsettings.Development.json
+|-- appsettings.json
+|-- Help_given_by_copilot.md
+|-- Program.cs
+|-- README.md
+|-- UserManagementAPI.ManualTests.http
+|-- UserManagementAPI.csproj
+|-- UserManagementAPI.slnx
+`-- users.db
 ```
+
+Build output, local IDE files, and generated log files are omitted from this overview.
