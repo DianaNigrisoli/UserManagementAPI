@@ -12,6 +12,7 @@ Copilot helped improve the API’s validation, error handling, and data persiste
 - **Duplicate email handling:** Copilot helped implement checks for duplicate email addresses and return **409 Conflict** when an email address is already in use.
 - **Exception handling:** Copilot explained how unhandled exceptions can affect the API and recommended handling database failures using `try-catch` blocks or centralized exception handling. It also clarified when to return responses such as **404 Not Found** for users who do not exist.
 - **Persistent storage:** Copilot suggested replacing in-memory storage with a database such as SQLite so that user data persists across application restarts. It also explained how databases support indexing, filtering, and pagination. SQLite provides a practical starting point, although applications with high concurrent write demands may require a different database.
+- **Pagination:** Copilot helped implement pagination for the `GET /api/users` endpoint, allowing clients to specify page number and size. It explained how to calculate total pages and return metadata in the response, including total users, current page, and page size.
 
 ## Activity 3: Implementing and Managing Middleware with Copilot
 Copilot helped me create **logging middleware** to log the HTTP method, the request path, and the response status code. The logs are written to the console and saved to files via Serilog, with daily log files stored in the `logs` folder.

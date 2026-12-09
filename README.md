@@ -138,17 +138,32 @@ Requests to protected user endpoints without a valid token return `401 Unauthori
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/users` | Retrieve all users |
+| `GET` | `/api/users?page={page}&pageSize={pageSize}` | Retrieve a page of users |
 | `GET` | `/api/users/{id}` | Retrieve a user by GUID |
 | `POST` | `/api/users` | Create a user |
 | `PUT` | `/api/users/{id}` | Update a user |
 | `DELETE` | `/api/users/{id}` | Delete a user |
 
-Example:
+The users list is paginated. `page` is the 1-based page number and defaults to `1`; `pageSize` is the number of users per page and defaults to `10`. The page size must be between `1` and `100`. Invalid values return `400 Bad Request`.
+
+For example, retrieve the first and second pages with ten users per page:
 
 ```text
-GET https://localhost:7243/api/users
+GET https://localhost:7243/api/users?page=1&pageSize=10
+GET https://localhost:7243/api/users?page=2&pageSize=10
 GET https://localhost:7243/api/users/57c7fed7-b920-4710-9d2b-be80a145655b
+```
+
+The list endpoint returns pagination metadata and the users for the requested page in `items`:
+
+```json
+{
+  "page": 1,
+  "pageSize": 10,
+  "totalCount": 37,
+  "totalPages": 4,
+  "items": []
+}
 ```
 
 Create a user with:

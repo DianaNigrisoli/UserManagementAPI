@@ -36,13 +36,47 @@ public sealed class UsersController(AppDbContext db) : ControllerBase
 
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public async Task<ActionResult<IReadOnlyList<User>>> GetUsers()
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetUsers(
+    [FromQuery] int page = 1,
+    [FromQuery] int pageSize = 10)
     {
+        if (page < 1)
+        {
+            return BadRequest(new
+            {
+                message = "Page must be greater than or equal to 1."
+            });
+        }
+
+        if (pageSize < 1 || pageSize > 100)
+        {
+            return BadRequest(new
+            {
+                message = "Page size must be between 1 and 100."
+            });
+        }
+
+        var totalCount = await db.Users.CountAsync();
+
         var users = await db.Users
             .AsNoTracking()
+            .OrderBy(user => user.Name)
+            .ThenBy(user => user.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
 
-        return Ok(users);
+        var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        return Ok(new
+        {
+            page,
+            pageSize,
+            totalCount,
+            totalPages,
+            items = users
+        });
     }
 
     [HttpGet("{id:guid}")]
