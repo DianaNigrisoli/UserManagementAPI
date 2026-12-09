@@ -2,7 +2,7 @@
 
 namespace UserManagementAPI.Models;
 
-public sealed class User
+public sealed class User : IValidatableObject
 {
     public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -14,4 +14,15 @@ public sealed class User
     [EmailAddress]
     [StringLength(255)]
     public string Email { get; set; } = string.Empty;
+
+    public IEnumerable<ValidationResult> Validate(
+    ValidationContext validationContext)
+    {
+        if ((Name?.Trim().Length ?? 0) < 2)
+        {
+            yield return new ValidationResult(
+                "Name must contain at least 2 characters after trimming.",
+                new[] { nameof(Name) });
+        }
+    }
 }

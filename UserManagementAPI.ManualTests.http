@@ -1,10 +1,7 @@
 @UserManagementAPI_HostAddress = https://localhost:7243
-@username = demo
-# SET_YOUR_DEMO_USERNAME_HERE
-@password = your-demo-password 
-# SET_YOUR_DEMO_PASSWORD_HERE
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImRlbW8iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGVtbyIsImV4cCI6MTc5NjgzNzk3MywiaXNzIjoiVXNlck1hbmFnZW1lbnRBUEkiLCJhdWQiOiJVc2VyTWFuYWdlbWVudEFQSS5DbGllbnQifQ.2z3kuM-uyWmwdmKbmgOkWE1N-kU19YAog1qFbs_fl4U
-#INSERT_YOUR_ACCESS_TOKEN_HERE
+@username = SET_YOUR_DEMO_USERNAME_HERE
+@password = SET_YOUR_DEMO_PASSWORD_HERE
+@token = INSERT_YOUR_ACCESS_TOKEN_HERE
 @userId = INSERT_CREATED_USER_ID_HERE
 @email = manual.test@example.com
 
